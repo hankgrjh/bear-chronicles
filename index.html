@@ -1506,7 +1506,7 @@
       <nav class="nav-pills" aria-label="主導覽">
         <button type="button" class="nav-pill active" id="nav-blog">📖 閱讀首頁</button>
         <button type="button" class="nav-pill" id="nav-analytics">📊 時期統計</button>
-        <button type="button" class="nav-pill" id="nav-studio">✍️ 寫作後台</button>
+        <button type="button" class="nav-pill" id="nav-studio" style="display:none;">✍️ 寫作後台</button>
       </nav>
 
       <div class="header-actions">
@@ -1621,7 +1621,7 @@
           <button type="button" class="btn btn-sm" id="copy-link-btn">🔗 複製連結</button>
           <button type="button" class="btn btn-sm" id="reader-pdf-btn">🖨️ 列印 / PDF</button>
           <button type="button" class="btn btn-sm" id="reader-html-btn">⬇️ 匯出 HTML</button>
-          <button type="button" class="btn btn-primary btn-sm" id="edit-this-post">✏️ 編輯此篇</button>
+          <button type="button" class="btn btn-primary btn-sm" id="edit-this-post" style="display:none;">✏️ 編輯此篇</button>
         </div>
       </div>
 
@@ -1667,6 +1667,7 @@
           <button type="button" class="btn btn-sm" id="btn-export-json">💾 匯出備份</button>
           <button type="button" class="btn btn-sm" id="btn-import-json">📂 匯入備份</button>
           <button type="button" class="btn btn-sm" id="btn-github-modal">🚀 同步 GitHub</button>
+          <button type="button" class="btn btn-sm" id="btn-lock-studio" title="隱藏後台入口並回到讀者視角">🔒 隱藏後台</button>
           <button type="button" class="btn btn-accent btn-sm" id="btn-save-post">💾 儲存文章</button>
         </div>
       </div>
@@ -1842,7 +1843,6 @@
       <div id="footer-text">熊心壯志敘世記 · 以文字和影像留下清晰軌跡</div>
       <div style="display:flex;gap:1rem;">
         <a href="#home" id="footer-home-link">回到首頁</a>
-        <a href="#studio" id="footer-studio-link">寫作後台</a>
       </div>
     </div>
   </footer>
@@ -1911,6 +1911,27 @@
       <div class="modal-footer">
         <button type="button" class="btn" data-close-modal="modal-site">取消</button>
         <button type="button" class="btn btn-primary" id="btn-save-site-settings">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗：站長後台驗證鎖 -->
+  <div class="modal-backdrop" id="modal-admin-gate">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>🔒 站長專屬寫作後台驗證</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modal-admin-gate">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:0;">
+        此區域僅供「熊心壯志敘世記」主筆本人使用。請輸入你的 GitHub 專屬發佈權杖以解鎖後台（僅儲存在本機瀏覽器）。
+      </p>
+      <div class="form-group">
+        <label for="gate-token-input">GitHub Personal Access Token</label>
+        <input type="password" id="gate-token-input" class="form-control" placeholder="github_pat_… 或 ghp_…">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="btn-gate-cancel">返回閱讀首頁</button>
+        <button type="button" class="btn btn-primary" id="btn-gate-unlock">驗證並進入後台</button>
       </div>
     </div>
   </div>
@@ -2290,6 +2311,7 @@
         site: {},
         posts: [],
         isServer: false,
+        adminUnlocked: false,
         liveViews: {},
         view: 'blog', // blog | article | studio
         year: '全部',
@@ -2477,8 +2499,38 @@
         return 'local-browser';
       }
 
+      /* 站長後台權限判定（公開網站預設對一般讀者完全隱藏後台） */
+      function hasSavedToken() {
+        try {
+          const c = JSON.parse(safeStorageGet(STORAGE_KEYS.GITHUB_CFG) || '{}');
+          return Boolean(c && typeof c.token === 'string' && c.token.trim().length >= 20);
+        } catch (_) { return false; }
+      }
+
+      function updateAdminVisibility() {
+        const show = Boolean(state.adminUnlocked);
+        $('nav-studio').style.display = show ? 'inline-flex' : 'none';
+        $('edit-this-post').style.display = show ? 'inline-flex' : 'none';
+      }
+
+      function requestStudioAccess() {
+        if (state.isServer || window.location.protocol === 'file:' || state.adminUnlocked || hasSavedToken()) {
+          state.adminUnlocked = true;
+          updateAdminVisibility();
+          setActiveView('studio');
+          return;
+        }
+        $('gate-token-input').value = '';
+        $('modal-admin-gate').classList.add('open');
+        setTimeout(() => $('gate-token-input').focus(), 60);
+      }
+
       /* 視圖切換 */
       function setActiveView(viewName, scrollTargetId) {
+        if (viewName === 'studio' && !state.adminUnlocked && !state.isServer && window.location.protocol !== 'file:') {
+          requestStudioAccess();
+          return;
+        }
         state.view = viewName;
         $('list-view').style.display = viewName === 'blog' ? 'block' : 'none';
         $('article-view').style.display = viewName === 'article' ? 'block' : 'none';
@@ -3210,12 +3262,73 @@
       /* 綁定事件 */
       function bindEvents() {
         $('theme-toggle-btn').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-        $('brand-home').addEventListener('click', () => { resetFilters(); setActiveView('blog'); });
+        let logoTapCount = 0;
+        let logoTapTimer = null;
+        $('brand-home').addEventListener('click', () => {
+          logoTapCount += 1;
+          clearTimeout(logoTapTimer);
+          if (logoTapCount >= 5) {
+            logoTapCount = 0;
+            requestStudioAccess();
+            return;
+          }
+          logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+          resetFilters();
+          setActiveView('blog');
+        });
         $('nav-blog').addEventListener('click', () => setActiveView('blog'));
         $('nav-analytics').addEventListener('click', () => setActiveView('blog', 'analytics-section'));
-        $('nav-studio').addEventListener('click', () => setActiveView('studio'));
+        $('nav-studio').addEventListener('click', () => requestStudioAccess());
         $('footer-home-link').addEventListener('click', (e) => { e.preventDefault(); setActiveView('blog'); });
-        $('footer-studio-link').addEventListener('click', (e) => { e.preventDefault(); setActiveView('studio'); });
+
+        $('btn-lock-studio').addEventListener('click', () => {
+          state.adminUnlocked = false;
+          updateAdminVisibility();
+          if (window.location.hash === '#studio') {
+            try { history.replaceState(null, '', window.location.pathname); } catch (_) { window.location.hash = 'home'; }
+          }
+          setActiveView('blog');
+          showToast('已隱藏後台，目前為一般讀者公開視角（連點左上角圖徽 5 下可再次進入）', 'info');
+        });
+
+        $('btn-gate-cancel').addEventListener('click', () => {
+          $('modal-admin-gate').classList.remove('open');
+          try { history.replaceState(null, '', window.location.pathname); } catch (_) { window.location.hash = 'home'; }
+          setActiveView('blog');
+        });
+
+        $('btn-gate-unlock').addEventListener('click', async () => {
+          const token = $('gate-token-input').value.trim();
+          if (token.length < 20) return showToast('請輸入有效的 GitHub 權杖（github_pat_ 或 ghp_ 開頭）', 'error');
+          const btn = $('btn-gate-unlock');
+          btn.disabled = true; btn.textContent = '驗證權限中…';
+          try {
+            const res = await fetch('https://api.github.com/repos/hankgrjh/bear-chronicles', {
+              headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
+            });
+            if (!res.ok) throw new Error('權杖驗證失敗，請確認權杖正確且具倉庫權限');
+            const repoInfo = await res.json();
+            if (!repoInfo || !repoInfo.permissions || !repoInfo.permissions.push) {
+              throw new Error('此權杖沒有寫入權限，請確認已開啟 Contents Read and write');
+            }
+            safeStorageSet(STORAGE_KEYS.GITHUB_CFG, JSON.stringify({
+              owner: 'hankgrjh', repo: 'bear-chronicles', branch: 'main', token
+            }));
+            state.adminUnlocked = true;
+            updateAdminVisibility();
+            $('modal-admin-gate').classList.remove('open');
+            setActiveView('studio');
+            showToast('驗證成功！歡迎回來，熊大。', 'success');
+          } catch (err) {
+            showToast(err.message || '驗證失敗', 'error');
+          } finally {
+            btn.disabled = false; btn.textContent = '驗證並進入後台';
+          }
+        });
+
+        window.addEventListener('hashchange', () => {
+          if (window.location.hash === '#studio') requestStudioAccess();
+        });
 
         $('year-pills').addEventListener('click', (e) => { const b = e.target.closest('[data-year]'); if (!b) return; state.year = b.dataset.year; state.month = '全部'; renderBlogDashboardAndList(); });
         $('year-summary-list').addEventListener('click', (e) => { const b = e.target.closest('[data-year]'); if (!b) return; state.year = b.dataset.year; state.month = '全部'; renderBlogDashboardAndList(); });
@@ -3473,10 +3586,15 @@
         if (state.isServer) {
           $('connection-chip').classList.add('connected');
           $('connection-label').textContent = '本機同步模式（直寫資料夾）';
+          state.adminUnlocked = true;
+        } else if (window.location.protocol === 'file:') {
+          state.adminUnlocked = true;
         }
+        updateAdminVisibility();
         renderSiteHeader();
         if (window.location.hash === '#studio') {
-          setActiveView('studio');
+          setActiveView('blog');
+          requestStudioAccess();
         } else {
           setActiveView('blog');
         }
