@@ -483,10 +483,17 @@
       color: var(--text-muted);
     }
 
-    /* 精選頭條大圖卡 */
-    .featured-card {
+    /* 精選頭條＋最多閱讀雙欄雜誌焦點區 */
+    .spotlight-grid {
       display: grid;
-      grid-template-columns: 1.22fr 1fr;
+      grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.85fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .featured-card {
+      display: flex;
+      flex-direction: column;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -503,8 +510,7 @@
 
     .featured-media {
       position: relative;
-      min-height: 320px;
-      max-height: 440px;
+      height: 290px;
       background: var(--surface-soft);
       overflow: hidden;
     }
@@ -521,35 +527,173 @@
 
     .featured-floating-badge {
       position: absolute;
-      top: 16px;
-      left: 16px;
+      top: 14px;
+      left: 14px;
       display: flex;
       gap: 0.4rem;
     }
 
     .featured-body {
-      padding: 2rem 2.2rem;
+      padding: 1.5rem 1.7rem 1.6rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      flex: 1;
     }
 
     .featured-body h2 {
       font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.2vw, 1.72rem);
-      line-height: 1.36;
-      margin: 0.75rem 0 0.75rem;
+      font-size: clamp(1.28rem, 2vw, 1.58rem);
+      line-height: 1.38;
+      margin: 0.65rem 0 0.6rem;
     }
 
     .featured-excerpt {
-      margin: 0 0 1.3rem;
+      margin: 0 0 1.05rem;
       color: var(--text-secondary);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
+    .popular-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .popular-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.78rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popular-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .popular-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .popular-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .popular-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.62rem 0.65rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--bg);
+      cursor: pointer;
+      transition: all var(--ease);
+      text-align: left;
+    }
+
+    .popular-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateX(2px);
+    }
+
+    .popular-rank {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      text-align: center;
+      padding-top: 0.1rem;
+    }
+
+    .popular-title {
+      font-family: var(--font-serif);
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 0.28rem;
+    }
+
+    .popular-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .list-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin: 0.35rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .list-section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .sort-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.2rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .sort-pill {
+      padding: 0.32rem 0.78rem;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all var(--ease);
+    }
+
+    .sort-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .sort-pill.active { color: #0a1626; }
 
     /* ============================================================
        時期查詢與文章屬性統計儀表板
@@ -1459,8 +1603,8 @@
 
     /* 響應式：iPad 與手機最佳化 */
     @media (max-width: 1060px) {
-      .featured-card { grid-template-columns: 1fr; }
-      .featured-media { min-height: 220px; max-height: 360px; }
+      .spotlight-grid { grid-template-columns: 1fr; }
+      .featured-media { height: 260px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .analytics-breakdown { grid-template-columns: 1fr; }
       .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1538,6 +1682,14 @@
 
         <div id="featured-container"></div>
       </section>
+
+      <div class="list-section-head" id="list-section-head" style="display:none;">
+        <h2 class="list-section-title" id="list-section-title">📚 文章列表</h2>
+        <div class="sort-pills" id="sort-pills" role="group" aria-label="文章排序方式">
+          <button type="button" class="sort-pill active" data-sort="latest">🕒 最新發佈</button>
+          <button type="button" class="sort-pill" data-sort="popular">🔥 最多閱讀</button>
+        </div>
+      </div>
 
       <section id="posts-grid" class="posts-grid" aria-live="polite"></section>
     </div>
@@ -2303,6 +2455,7 @@
         category: '全部',
         tag: '',
         search: '',
+        sortBy: 'latest', // latest | popular
         currentPost: null,
         fontSize: 1.0625,
         // 後台狀態
@@ -2734,50 +2887,108 @@
           $('tag-cloud').style.display = 'none';
         }
 
-        // 精選與卡片網格
-        const isDefault = state.year === '全部' && state.month === '全部' && state.attribute === '全部' && state.category === '全部' && !state.tag && !state.search.trim();
-        let featured = null;
-        let list = filtered;
-        if (isDefault && filtered.length) {
-          featured = filtered.find((p) => p.featured) || filtered[0];
-          list = filtered.filter((p) => p.id !== featured.id);
-        }
+        // 排序清單（依最新發佈或最多閱讀）
+        const sortedFiltered = filtered.slice().sort((a, b) => {
+          if (state.sortBy === 'popular') {
+            const diff = getPostViews(b) - getPostViews(a);
+            if (diff !== 0) return diff;
+          }
+          return String(b.publishedAt || b.createdAt || '').localeCompare(String(a.publishedAt || a.createdAt || ''));
+        });
 
-        if (featured) {
-          const st = countStats(featured.content);
-          const v = getPostViews(featured);
+        // 預設首頁：顯示「🆕 最新發佈」主視覺大卡 ＋ 「🔥 最多閱讀」熱門榜單
+        const isDefault = state.attribute === '全部' && state.category === '全部' && !state.tag && !state.search.trim();
+        let latestPost = null;
+        let list = sortedFiltered;
+
+        if (isDefault && allPub.length > 0) {
+          const byLatest = allPub.slice().sort((a, b) =>
+            String(b.publishedAt || b.createdAt || '').localeCompare(String(a.publishedAt || a.createdAt || ''))
+          );
+          const byPopular = allPub.slice().sort((a, b) => {
+            const diff = getPostViews(b) - getPostViews(a);
+            if (diff !== 0) return diff;
+            return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+          });
+
+          latestPost = byLatest[0];
+          const topPopular = byPopular.slice(0, 5);
+          list = sortedFiltered.filter((p) => p.id !== latestPost.id);
+
+          const st = countStats(latestPost.content);
+          const v = getPostViews(latestPost);
+          const popularHtml = topPopular.map((p, idx) => `
+            <button type="button" class="popular-item" data-open-post="${escapeHtml(p.id)}">
+              <span class="popular-rank">${String(idx + 1).padStart(2, '0')}</span>
+              <div>
+                <div class="popular-title">${escapeHtml(p.title)}</div>
+                <div class="popular-meta">
+                  <span>${escapeHtml(p.attribute)}</span>
+                  <span>·</span>
+                  <span>👁️ ${getPostViews(p).toLocaleString('zh-TW')} 次閱讀</span>
+                  <span>·</span>
+                  <span>${escapeHtml(formatDate(p.publishedAt))}</span>
+                </div>
+              </div>
+            </button>`).join('');
+
           $('featured-container').innerHTML = `
-            <article class="featured-card" data-open-post="${escapeHtml(featured.id)}" tabindex="0" role="button">
-              <div class="featured-media">
-                <img src="${escapeHtml(resolveCoverUrl(featured.cover))}" alt="${escapeHtml(featured.title)}">
-                <div class="featured-floating-badge">
-                  <span class="badge badge-glass">★ 精選頭條</span>
-                  <span class="badge badge-glass">${escapeHtml(featured.attribute)}</span>
+            <div class="spotlight-grid">
+              <article class="featured-card" data-open-post="${escapeHtml(latestPost.id)}" tabindex="0" role="button">
+                <div class="featured-media">
+                  <img src="${escapeHtml(resolveCoverUrl(latestPost.cover))}" alt="${escapeHtml(latestPost.title)}">
+                  <div class="featured-floating-badge">
+                    <span class="badge badge-glass">🆕 最新發佈</span>
+                    <span class="badge badge-glass">${escapeHtml(latestPost.attribute)}</span>
+                  </div>
                 </div>
-              </div>
-              <div class="featured-body">
-                <div class="post-meta-row">
-                  <span class="badge badge-cat">${escapeHtml(featured.category)}</span>
-                  <span>📅 ${escapeHtml(formatDate(featured.publishedAt))}</span>
+                <div class="featured-body">
+                  <div class="post-meta-row">
+                    <span class="badge badge-cat">${escapeHtml(latestPost.category)}</span>
+                    <span>📅 ${escapeHtml(formatDate(latestPost.publishedAt))}</span>
+                  </div>
+                  <h2>${escapeHtml(latestPost.title)}</h2>
+                  <p class="featured-excerpt">${escapeHtml(latestPost.excerpt || htmlToPlainText(latestPost.content).slice(0, 120) + '…')}</p>
+                  <div class="post-meta-row">
+                    <span>📝 ${st.totalWords.toLocaleString('zh-TW')} 字</span>
+                    <span>·</span>
+                    <span>👁️ ${v.toLocaleString('zh-TW')} 次閱覽</span>
+                    <span>·</span>
+                    <span>⏱️ 約 ${st.readingMinutes} 分鐘</span>
+                    <span>·</span>
+                    <span style="color:var(--primary);font-weight:700;">閱讀全文 →</span>
+                  </div>
                 </div>
-                <h2>${escapeHtml(featured.title)}</h2>
-                <p class="featured-excerpt">${escapeHtml(featured.excerpt || htmlToPlainText(featured.content).slice(0, 120) + '…')}</p>
-                <div class="post-meta-row">
-                  <span>📝 ${st.totalWords.toLocaleString('zh-TW')} 字</span>
-                  <span>·</span>
-                  <span>👁️ ${v.toLocaleString('zh-TW')} 次閱覽</span>
-                  <span>·</span>
-                  <span>⏱️ 約 ${st.readingMinutes} 分鐘</span>
-                  <span>·</span>
-                  <span style="color:var(--primary);font-weight:700;">閱讀全文 →</span>
+              </article>
+
+              <aside class="popular-card" aria-label="最多閱讀文章">
+                <div class="popular-head">
+                  <h3>🔥 最多閱讀</h3>
+                  <span class="popular-sub">依實際閱讀數排序</span>
                 </div>
-              </div>
-            </article>`;
+                <div class="popular-list">
+                  ${popularHtml}
+                </div>
+              </aside>
+            </div>`;
         } else {
           $('featured-container').innerHTML = '';
         }
 
-        if (!list.length && !featured) {
+        // 列表標題與排序切換列
+        const showListHead = list.length > 0 || !isDefault;
+        $('list-section-head').style.display = showListHead ? 'flex' : 'none';
+        if (isDefault) {
+          $('list-section-title').textContent = state.sortBy === 'popular' ? '🔥 熱門閱讀延伸' : '📚 更多文章';
+        } else {
+          const titlePart = state.attribute !== '全部' ? `「${state.attribute}」` : '篩選結果';
+          $('list-section-title').textContent = `${titlePart}（共 ${list.length} 篇）`;
+        }
+        document.querySelectorAll('#sort-pills [data-sort]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.sort === state.sortBy);
+        });
+
+        if (!list.length && !latestPost) {
           $('posts-grid').innerHTML = `
             <div class="empty-state">
               <h3 style="margin-top:0;">找不到符合條件的文章</h3>
@@ -3337,6 +3548,7 @@
         $('attr-bars').addEventListener('click', onAttrPick);
         $('category-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; state.category = b.dataset.cat; renderBlogDashboardAndList(); });
         $('tag-cloud').addEventListener('click', (e) => { const b = e.target.closest('[data-tag]'); if (!b) return; state.tag = state.tag === b.dataset.tag ? '' : b.dataset.tag; renderBlogDashboardAndList(); });
+        $('sort-pills').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; state.sortBy = b.dataset.sort; renderBlogDashboardAndList(); });
 
         $('search-input').addEventListener('input', () => { state.search = $('search-input').value; $('search-clear').classList.toggle('visible', Boolean(state.search.trim())); renderBlogDashboardAndList(); });
         $('search-clear').addEventListener('click', () => { state.search = ''; $('search-input').value = ''; $('search-clear').classList.remove('visible'); renderBlogDashboardAndList(); });
