@@ -504,6 +504,7 @@
     .featured-media {
       position: relative;
       min-height: 320px;
+      max-height: 440px;
       background: var(--surface-soft);
       overflow: hidden;
     }
@@ -512,6 +513,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       transition: transform 0.5s ease;
     }
 
@@ -903,6 +905,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       transition: transform 0.5s ease;
     }
 
@@ -1080,7 +1083,7 @@
     }
 
     .article-cover { margin: 1.5rem 0 2rem; }
-    .article-cover img { width: 100%; max-height: 440px; object-fit: cover; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+    .article-cover img { width: 100%; height: auto; object-fit: contain; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); background: var(--surface-soft); }
     .article-cover figcaption { margin-top: 0.6rem; text-align: center; font-size: 0.84rem; color: var(--text-muted); }
 
     .article-tags {
@@ -1457,7 +1460,7 @@
     /* 響應式：iPad 與手機最佳化 */
     @media (max-width: 1060px) {
       .featured-card { grid-template-columns: 1fr; }
-      .featured-media { min-height: 240px; }
+      .featured-media { min-height: 220px; max-height: 360px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .analytics-breakdown { grid-template-columns: 1fr; }
       .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2298,6 +2301,7 @@
         fontSize: 1.0625,
         // 後台狀態
         editId: null,
+        editCover: '',
         editTags: [],
         statusFilter: 'all',
         studioYear: '全部',
@@ -2378,7 +2382,7 @@
           } catch (_) {}
         }
 
-        if (!serverOk) {
+        if (!serverOk && !remote) {
           try {
             const cached = safeStorageGet(STORAGE_KEYS.LOCAL_DATA);
             if (cached) {
@@ -2825,8 +2829,18 @@
 
       function autoResize(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
 
+      function setEditorCover(val) {
+        state.editCover = String(val || '').trim();
+        if (state.editCover.startsWith('data:image/')) {
+          $('post-cover-url').value = '（已上傳本機圖片，同步發佈時將自動轉存圖檔）';
+        } else {
+          $('post-cover-url').value = state.editCover;
+        }
+        updateEditorCoverPreview();
+      }
+
       function updateEditorCoverPreview() {
-        const val = $('post-cover-url').value.trim();
+        const val = state.editCover;
         if (val) {
           $('cover-preview-img').src = resolveCoverUrl(val);
           $('cover-preview-box').style.display = 'block';
@@ -2860,7 +2874,7 @@
           attribute: $('post-attribute').value || '圖文隨筆',
           category: $('post-category').value.trim() || '未分類',
           tags: state.editTags.slice(),
-          cover: $('post-cover-url').value.trim(),
+          cover: state.editCover || '',
           coverCaption: $('post-cover-caption').value.trim(),
           excerpt: $('post-excerpt').value.trim(),
           content: sanitizeHtml($('wysiwyg-editor').innerHTML) || '<p></p>',
@@ -2911,12 +2925,11 @@
         state.editTags = Array.isArray(src.tags) ? src.tags.slice() : [];
         renderEditTags();
         $('post-featured').checked = Boolean(src.featured);
-        $('post-cover-url').value = src.cover || '';
+        setEditorCover(src.cover || '');
         $('post-cover-caption').value = src.coverCaption || '';
         $('post-excerpt').value = src.excerpt || '';
         autoResize($('post-title'));
         autoResize($('post-subtitle'));
-        updateEditorCoverPreview();
         updateEditorStats();
         state.dirty = false;
         $('autosave-status').textContent = '已載入最新版本';
@@ -2957,7 +2970,7 @@
         }
       }
 
-      /* 圖片處理 */
+      /* 圖片處理：統一壓縮成輕量高清 JPEG（避免 PNG 體積過大或被 iPad 截斷） */
       function compressImage(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -2966,11 +2979,20 @@
             const img = new Image();
             img.onload = () => {
               let w = img.width, h = img.height;
-              if (w > 1300) { h = Math.round((h * 1300) / w); w = 1300; }
+              const maxW = 1200, maxH = 2400;
+              const ratio = Math.min(1, maxW / w, maxH / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
               const c = document.createElement('canvas'); c.width = w; c.height = h;
-              c.getContext('2d').drawImage(img, 0, 0, w, h);
-              const isPng = file.type === 'image/png';
-              resolve({ dataUrl: isPng ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.84) });
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              let dataUrl = c.toDataURL('image/jpeg', 0.82);
+              if (dataUrl.length > 380000) {
+                dataUrl = c.toDataURL('image/jpeg', 0.7);
+              }
+              resolve({ dataUrl });
             };
             img.onerror = () => reject(new Error('圖片無法解析'));
             img.src = e.target.result;
@@ -2983,6 +3005,7 @@
       async function processImageUpload(file, mode) {
         if (!file || !file.type.startsWith('image/')) return showToast('請挑選圖片檔案', 'error');
         try {
+          showToast('正在最佳化壓縮圖片…', 'info');
           const { dataUrl } = await compressImage(file);
           let finalUrl = dataUrl;
           if (state.isServer) {
@@ -2994,12 +3017,12 @@
             if (r.ok) { const j = await r.json(); if (j.path) finalUrl = j.path; }
           }
           if (mode === 'cover') {
-            $('post-cover-url').value = finalUrl;
-            updateEditorCoverPreview();
+            setEditorCover(finalUrl);
             scheduleAutosave();
-            showToast('封面圖已套用！', 'success');
+            showToast('封面圖已壓縮套用！', 'success');
           } else if (mode === 'modal') {
-            $('img-modal-url').value = finalUrl;
+            state.pendingModalImage = finalUrl;
+            $('img-modal-url').value = finalUrl.startsWith('data:image/') ? '（已選取圖片，請按「插入文章」）' : finalUrl;
             showToast('圖片已就緒，請按「插入文章」。', 'success');
           } else {
             insertHtmlAtCursor(`<figure><img src="${escapeHtml(finalUrl)}" alt="文章插圖"></figure><p><br></p>`);
@@ -3074,14 +3097,50 @@
         return btoa(bin);
       }
 
-      async function pushFileToGitHub(cfg, path, content, msg) {
+      async function pushFileToGitHub(cfg, path, content, msg, isAlreadyBase64) {
         const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path}`;
         const headers = { Accept: 'application/vnd.github+json', Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' };
         let sha;
         const g = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers });
         if (g.ok) sha = (await g.json()).sha;
-        const p = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ message: msg, content: utf8ToB64(content), branch: cfg.branch, sha }) });
-        if (!p.ok) throw new Error(`GitHub 同步失敗 (${p.status})`);
+        const encoded = isAlreadyBase64 ? content : utf8ToB64(content);
+        const p = await fetch(url, { method: 'PUT', headers, body: JSON.stringify({ message: msg, content: encoded, branch: cfg.branch, sha }) });
+        if (!p.ok) {
+          if (p.status === 401) throw new Error('GitHub 權杖無效 (401)，請確認填入 github_pat_ 開頭的完整權杖');
+          if (p.status === 403) throw new Error('權限不足 (403)，請確認權杖已開啟 Contents Read and write');
+          throw new Error(`GitHub 同步失敗 (${p.status})`);
+        }
+      }
+
+      async function uploadInlineImagesToGitHub(cfg, data) {
+        let count = 0;
+        const stamp = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
+        async function uploadDataUrl(dataUrl) {
+          const m = String(dataUrl).match(/^data:image\/(jpeg|jpg|png|webp|gif);base64,([A-Za-z0-9+/=\s]+)$/i);
+          if (!m) return dataUrl;
+          const ext = m[1].toLowerCase() === 'jpeg' ? 'jpg' : m[1].toLowerCase();
+          const cleanB64 = m[2].replace(/\s+/g, '');
+          count += 1;
+          const relPath = `assets/images/img-${stamp}-${count}-${Math.random().toString(36).slice(2, 5)}.${ext}`;
+          await pushFileToGitHub(cfg, relPath, cleanB64, `上傳文章圖片：${relPath}`, true);
+          return relPath;
+        }
+        for (const post of data.posts) {
+          if (post.cover && post.cover.startsWith('data:image/')) {
+            post.cover = await uploadDataUrl(post.cover);
+          }
+          if (post.content && post.content.includes('data:image/')) {
+            const matches = Array.from(post.content.matchAll(/src="(data:image\/(?:jpeg|jpg|png|webp|gif);base64,[^"]+)"/gi));
+            for (const match of matches) {
+              const oldDataUrl = match[1];
+              const newRel = await uploadDataUrl(oldDataUrl);
+              if (newRel !== oldDataUrl) {
+                post.content = post.content.split(oldDataUrl).join(newRel);
+              }
+            }
+          }
+        }
+        return count;
       }
 
       /* 綁定事件 */
@@ -3205,7 +3264,14 @@
           }
           scheduleAutosave();
         });
-        $('post-cover-url').addEventListener('input', () => { updateEditorCoverPreview(); scheduleAutosave(); });
+        $('post-cover-url').addEventListener('input', () => {
+          const v = $('post-cover-url').value.trim();
+          if (!v.startsWith('（已上傳')) {
+            state.editCover = v;
+            updateEditorCoverPreview();
+            scheduleAutosave();
+          }
+        });
 
         $('btn-add-attribute').addEventListener('click', () => {
           const val = $('custom-attribute-input').value.trim();
@@ -3229,16 +3295,18 @@
 
         $('cover-dropzone').addEventListener('click', () => $('cover-file-input').click());
         $('btn-change-cover').addEventListener('click', () => $('cover-file-input').click());
-        $('btn-remove-cover').addEventListener('click', () => { $('post-cover-url').value = ''; updateEditorCoverPreview(); scheduleAutosave(); });
+        $('btn-remove-cover').addEventListener('click', () => { setEditorCover(''); scheduleAutosave(); });
         $('cover-file-input').addEventListener('change', () => { const f = $('cover-file-input').files[0]; if (f) processImageUpload(f, 'cover'); $('cover-file-input').value = ''; });
-        document.querySelectorAll('[data-preset-cover]').forEach((b) => b.addEventListener('click', () => { $('post-cover-url').value = 'preset:' + b.dataset.presetCover; updateEditorCoverPreview(); scheduleAutosave(); }));
+        document.querySelectorAll('[data-preset-cover]').forEach((b) => b.addEventListener('click', () => { setEditorCover('preset:' + b.dataset.presetCover); scheduleAutosave(); }));
 
         $('btn-pick-inline-image').addEventListener('click', () => $('inline-image-input').click());
         $('inline-image-input').addEventListener('change', () => { const f = $('inline-image-input').files[0]; if (f) processImageUpload(f, 'modal'); $('inline-image-input').value = ''; });
         $('btn-confirm-insert-image').addEventListener('click', () => {
-          const u = $('img-modal-url').value.trim();
+          const rawInput = $('img-modal-url').value.trim();
+          const u = (rawInput.startsWith('（已選取') && state.pendingModalImage) ? state.pendingModalImage : rawInput;
           const cap = $('img-modal-caption').value.trim();
           if (!u) return showToast('請挑選圖片或貼上網址', 'error');
+          state.pendingModalImage = '';
           $('modal-image').classList.remove('open');
           insertHtmlAtCursor(`<figure><img src="${escapeHtml(resolveCoverUrl(u))}" alt="${escapeHtml(cap || '文章插圖')}">${cap ? `<figcaption>${escapeHtml(cap)}</figcaption>` : ''}</figure><p><br></p>`);
         });
@@ -3291,9 +3359,11 @@
         $('btn-github-modal').addEventListener('click', () => {
           try {
             const c = JSON.parse(safeStorageGet(STORAGE_KEYS.GITHUB_CFG) || '{}');
-            $('gh-owner').value = c.owner || ''; $('gh-repo').value = c.repo || '';
+            $('gh-owner').value = c.owner || 'hankgrjh'; $('gh-repo').value = c.repo || 'bear-chronicles';
             $('gh-branch').value = c.branch || 'main'; $('gh-token').value = c.token || '';
-          } catch (_) {}
+          } catch (_) {
+            $('gh-owner').value = 'hankgrjh'; $('gh-repo').value = 'bear-chronicles'; $('gh-branch').value = 'main';
+          }
           $('modal-github').classList.add('open');
         });
         $('btn-confirm-github-publish').addEventListener('click', async () => {
@@ -3301,13 +3371,20 @@
           if (!cfg.owner || !cfg.repo || !cfg.token) return showToast('請填寫完整的 GitHub 資訊與權杖', 'error');
           safeStorageSet(STORAGE_KEYS.GITHUB_CFG, JSON.stringify(cfg));
           const btn = $('btn-confirm-github-publish');
-          btn.disabled = true; btn.textContent = '推送中…';
+          btn.disabled = true; btn.textContent = '圖片與資料同步中…';
           try {
             await saveCurrentPost();
-            const jsonText = JSON.stringify(normalizeData({ site: state.site, posts: state.posts }), null, 2) + '\n';
-            await pushFileToGitHub(cfg, 'data/posts.json', jsonText, '更新部落格文章資料');
+            const normalized = normalizeData({ site: state.site, posts: state.posts });
+            const uploadedImgs = await uploadInlineImagesToGitHub(cfg, normalized);
+            state.site = normalized.site;
+            state.posts = normalized.posts;
+            const cur = state.posts.find((p) => p.id === state.editId);
+            if (cur) setEditorCover(cur.cover);
+            safeStorageSet(STORAGE_KEYS.LOCAL_DATA, JSON.stringify(normalized));
+            const jsonText = JSON.stringify(normalized, null, 2) + '\n';
+            await pushFileToGitHub(cfg, 'data/posts.json', jsonText, '更新部落格文章資料', false);
             $('modal-github').classList.remove('open');
-            showToast('已同步至 GitHub！約 1 分鐘後公開網站將更新。', 'success');
+            showToast(uploadedImgs ? `已自動上傳 ${uploadedImgs} 張圖片並同步上線！約 1 分鐘後更新。` : '已同步至 GitHub！約 1 分鐘後公開網站將更新。', 'success');
           } catch (err) { showToast(err.message, 'error'); }
           finally { btn.disabled = false; btn.textContent = '立即同步發佈'; }
         });
