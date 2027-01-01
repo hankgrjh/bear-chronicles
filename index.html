@@ -1503,109 +1503,40 @@
         </div>
       </div>
 
-      <nav class="nav-pills" aria-label="主導覽">
-        <button type="button" class="nav-pill active" id="nav-blog">📖 閱讀首頁</button>
-        <button type="button" class="nav-pill" id="nav-analytics">📊 時期統計</button>
-        <button type="button" class="nav-pill" id="nav-studio" style="display:none;">✍️ 寫作後台</button>
-      </nav>
-
       <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="nav-studio" style="display:none;">✍️ 寫作後台</button>
         <button type="button" class="btn btn-sm" id="theme-toggle-btn">🌙 深色</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- ================= 視圖一：公開部落格首頁 ================= -->
+    <!-- ================= 視圖一：公開部落格首頁（極簡閱讀導向） ================= -->
     <div id="list-view">
-      <section class="hero-wrap">
-        <div class="hero-head">
+      <section class="hero-wrap" style="padding: 1.8rem 0 1.2rem;">
+        <div class="hero-head" style="margin-bottom: 1.25rem;">
           <div>
             <div class="hero-kicker" id="hero-kicker">FEATURED EDITORIAL</div>
             <h1 class="hero-title" id="hero-title">熊心壯志敘世記</h1>
-            <p class="hero-subtitle" id="hero-subtitle">以清晰的觀點與溫潤的影像，記錄專業思考、教學現場與生活隨筆。</p>
-          </div>
-          <div class="hero-metrics" aria-label="全站總覽">
-            <div class="hero-metric">
-              <span class="hero-metric-val" id="stat-posts">0</span>
-              <span class="hero-metric-lbl">總篇數</span>
-            </div>
-            <div class="hero-metric">
-              <span class="hero-metric-val" id="stat-words">0</span>
-              <span class="hero-metric-lbl">累積字數</span>
-            </div>
-            <div class="hero-metric">
-              <span class="hero-metric-val" id="stat-views">0</span>
-              <span class="hero-metric-lbl">總閱覽數</span>
-            </div>
+            <p class="hero-subtitle" id="hero-subtitle">以清晰的觀點與溫潤的影像，記錄教育現場、教學省思與俗世隨筆。</p>
           </div>
         </div>
+
+        <!-- 簡潔文章屬性篩選與搜尋列 -->
+        <section class="filter-bar" aria-label="文章屬性與搜尋" style="margin-bottom: 1.45rem;">
+          <div class="filter-top">
+            <div class="filter-group" id="attribute-tabs"></div>
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="search-input" placeholder="搜尋文章標題或關鍵字…" autocomplete="off">
+              <button type="button" id="search-clear" class="search-clear" aria-label="清除搜尋">×</button>
+            </div>
+          </div>
+          <div class="filter-group filter-divider" id="category-tabs" style="display:none;"></div>
+          <div class="filter-group filter-divider" id="tag-cloud" style="display:none;"></div>
+        </section>
 
         <div id="featured-container"></div>
-      </section>
-
-      <!-- 時期查詢與文章屬性統計儀表板 -->
-      <section class="analytics-panel" id="analytics-section" aria-label="時期與文章屬性統計">
-        <div class="analytics-head">
-          <div>
-            <h2 id="analytics-heading">📊 全部時期 文章狀態統計</h2>
-            <p id="analytics-desc">可依年份、月份與文章屬性篩選，即時檢視篇數、累積字數與閱覽次數。</p>
-          </div>
-          <div class="period-controls">
-            <div id="year-pills" style="display:flex;gap:0.4rem;flex-wrap:wrap;"></div>
-            <select id="month-select" class="period-select" aria-label="篩選月份">
-              <option value="全部">全年月份</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">符合文章篇數</div>
-            <div class="kpi-value" id="kpi-posts">0 篇</div>
-            <div class="kpi-sub" id="kpi-posts-sub">佔全站 0%</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">累積創作字數</div>
-            <div class="kpi-value" id="kpi-words">0 字</div>
-            <div class="kpi-sub" id="kpi-words-sub">平均每篇 0 字</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">累積閱覽次數</div>
-            <div class="kpi-value" id="kpi-views">0 次</div>
-            <div class="kpi-sub" id="kpi-views-sub">平均每篇 0 次</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">涵蓋文章屬性</div>
-            <div class="kpi-value" id="kpi-attrs">0 種</div>
-            <div class="kpi-sub" id="kpi-attrs-sub">預估總閱讀 0 分鐘</div>
-          </div>
-        </div>
-
-        <div class="analytics-breakdown">
-          <div class="breakdown-box">
-            <h3>文章屬性分布（篇數 · 字數 · 閱覽數 ｜ 點擊可篩選）</h3>
-            <div class="attr-bars" id="attr-bars"></div>
-          </div>
-          <div class="breakdown-box">
-            <h3>各年度時期總覽（點擊快速查詢該年度）</h3>
-            <div class="year-summary-list" id="year-summary-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 篩選與搜尋列 -->
-      <section class="filter-bar" aria-label="文章篩選與搜尋">
-        <div class="filter-top">
-          <div class="filter-group" id="attribute-tabs"></div>
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">🔍</span>
-            <input type="search" id="search-input" placeholder="搜尋標題、內容、屬性或標籤…" autocomplete="off">
-            <button type="button" id="search-clear" class="search-clear" aria-label="清除搜尋">×</button>
-          </div>
-        </div>
-        <div class="filter-group filter-divider" id="category-tabs"></div>
-        <div class="filter-group filter-divider" id="tag-cloud"></div>
       </section>
 
       <section id="posts-grid" class="posts-grid" aria-live="polite"></section>
@@ -1661,6 +1592,7 @@
           </span>
         </div>
         <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btn-open-analytics">📊 時期統計</button>
           <button type="button" class="btn btn-sm" id="btn-focus-mode">🎯 專注模式</button>
           <button type="button" class="btn btn-sm" id="btn-preview-mode">👁️ 預覽</button>
           <button type="button" class="btn btn-sm" id="btn-site-settings">⚙️ 網站設定</button>
@@ -1911,6 +1843,57 @@
       <div class="modal-footer">
         <button type="button" class="btn" data-close-modal="modal-site">取消</button>
         <button type="button" class="btn btn-primary" id="btn-save-site-settings">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 彈窗：站長專屬時期與屬性統計儀表板 -->
+  <div class="modal-backdrop" id="modal-analytics">
+    <div class="modal-dialog" style="max-width:760px;">
+      <div class="modal-header">
+        <h3 id="analytics-heading">📊 全部時期 文章狀態統計</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="modal-analytics">✕</button>
+      </div>
+      <div class="period-controls" style="margin-bottom:1rem;">
+        <div id="year-pills" style="display:flex;gap:0.4rem;flex-wrap:wrap;"></div>
+        <select id="month-select" class="period-select" aria-label="篩選月份">
+          <option value="全部">全年月份</option>
+        </select>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">符合文章篇數</div>
+          <div class="kpi-value" id="kpi-posts">0 篇</div>
+          <div class="kpi-sub" id="kpi-posts-sub">佔全站 0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">累積創作字數</div>
+          <div class="kpi-value" id="kpi-words">0 字</div>
+          <div class="kpi-sub" id="kpi-words-sub">平均每篇 0 字</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">累積閱覽次數</div>
+          <div class="kpi-value" id="kpi-views">0 次</div>
+          <div class="kpi-sub" id="kpi-views-sub">平均每篇 0 次</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">涵蓋文章屬性</div>
+          <div class="kpi-value" id="kpi-attrs">0 種</div>
+          <div class="kpi-sub" id="kpi-attrs-sub">預估總閱讀 0 分鐘</div>
+        </div>
+      </div>
+      <div class="analytics-breakdown">
+        <div class="breakdown-box">
+          <h3>文章屬性分布（篇數 · 字數 · 閱覽數）</h3>
+          <div class="attr-bars" id="attr-bars"></div>
+        </div>
+        <div class="breakdown-box">
+          <h3>各年度時期總覽（點擊切換查詢）</h3>
+          <div class="year-summary-list" id="year-summary-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-analytics">關閉</button>
       </div>
     </div>
   </div>
@@ -2535,13 +2518,13 @@
         $('list-view').style.display = viewName === 'blog' ? 'block' : 'none';
         $('article-view').style.display = viewName === 'article' ? 'block' : 'none';
         $('studio-view').style.display = viewName === 'studio' ? 'block' : 'none';
-        $('nav-blog').classList.toggle('active', viewName === 'blog' && !scrollTargetId);
-        $('nav-analytics').classList.toggle('active', viewName === 'blog' && scrollTargetId === 'analytics-section');
-        $('nav-studio').classList.toggle('active', viewName === 'studio');
+        $('nav-studio').classList.toggle('btn-primary', viewName === 'studio');
         $('reading-progress').style.width = '0%';
 
         if (viewName === 'blog') {
           state.currentPost = null;
+          state.year = '全部';
+          state.month = '全部';
           renderSiteHeader();
           renderBlogDashboardAndList();
           if (scrollTargetId) {
@@ -2627,10 +2610,6 @@
           }
         });
 
-        $('stat-posts').textContent = String(allPub.length);
-        $('stat-words').textContent = allWords >= 10000 ? `${(allWords / 10000).toFixed(1)}萬` : allWords.toLocaleString('zh-TW');
-        $('stat-views').textContent = allViews.toLocaleString('zh-TW');
-
         const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
         $('year-pills').innerHTML = [
           `<button type="button" class="period-pill ${state.year === '全部' ? 'active' : ''}" data-year="全部">全部時期</button>`,
@@ -2645,9 +2624,11 @@
         const periodPosts = getPeriodPosts();
         const filtered = getFilteredPosts();
 
+        // 統計彈窗數據（給後台站長使用）
+        const statsTarget = state.view === 'studio' ? periodPosts : filtered;
         let sumW = 0, sumV = 0, sumMin = 0;
         const activeAttrs = new Set();
-        filtered.forEach((p) => {
+        statsTarget.forEach((p) => {
           const st = countStats(p.content);
           sumW += st.totalWords;
           sumV += getPostViews(p);
@@ -2655,10 +2636,9 @@
           activeAttrs.add(p.attribute || '一般文章');
         });
 
-        const cnt = filtered.length;
+        const cnt = statsTarget.length;
         let label = state.year === '全部' ? '全部時期' : `${state.year} 年`;
         if (state.month !== '全部') label += ` ${Number(state.month)} 月`;
-        if (state.attribute !== '全部') label += ` · ${state.attribute}`;
         $('analytics-heading').textContent = `📊 ${label} 文章狀態統計`;
         $('kpi-posts').textContent = `${cnt} 篇`;
         $('kpi-posts-sub').textContent = `佔全站 ${allPub.length ? Math.round((cnt / allPub.length) * 100) : 0}%（全站 ${allPub.length} 篇）`;
@@ -2669,7 +2649,7 @@
         $('kpi-attrs').textContent = `${activeAttrs.size} 種`;
         $('kpi-attrs-sub').textContent = `預估總閱讀約 ${sumMin} 分鐘`;
 
-        // 屬性統計條（固定完整呈現 5 大屬性，含目前時期內篇數／字數／閱覽數）
+        // 屬性統計條（後台統計視窗）
         const attrMap = new Map();
         getAttrsList().forEach((a) => attrMap.set(a, { count: 0, words: 0, views: 0 }));
         periodPosts.forEach((p) => {
@@ -2680,20 +2660,20 @@
         });
         const attrEntries = Array.from(attrMap.entries());
         const maxAttrCnt = Math.max(...attrEntries.map(([, v]) => v.count), 1);
-        $('attr-bars').innerHTML = attrEntries.length ? attrEntries.map(([attr, info], idx) => {
+        $('attr-bars').innerHTML = attrEntries.map(([attr, info], idx) => {
           const color = ATTR_COLORS[idx % ATTR_COLORS.length];
           const pct = info.count ? Math.max(10, Math.round((info.count / maxAttrCnt) * 100)) : 0;
           return `
-            <div class="attr-bar-row ${state.attribute === attr ? 'active' : ''}" data-attr="${escapeHtml(attr)}" role="button" tabindex="0">
+            <div class="attr-bar-row" data-attr="${escapeHtml(attr)}">
               <div class="attr-bar-top">
                 <span class="attr-bar-name"><span class="attr-dot" style="background:${color}"></span>${escapeHtml(attr)}</span>
                 <span class="attr-bar-nums">${info.count} 篇 · ${info.words.toLocaleString('zh-TW')} 字 · 👁️ ${info.views.toLocaleString('zh-TW')}</span>
               </div>
               <div class="attr-bar-track"><div class="attr-bar-fill" style="width:${pct}%;background:${color}"></div></div>
             </div>`;
-        }).join('') : '<div style="font-size:0.84rem;color:var(--text-muted);">此時段目前沒有文章。</div>';
+        }).join('');
 
-        // 年度快選清單
+        // 年度快選清單（後台統計視窗）
         $('year-summary-list').innerHTML = [
           `<button type="button" class="year-summary-item ${state.year === '全部' ? 'active' : ''}" data-year="全部">
             <span class="year-summary-year">全部時期</span>
@@ -2708,40 +2688,51 @@
           })
         ].join('');
 
-        // 篩選按鈕（主題分類依所選文章屬性自動連動對應！）
+        // 前台極簡篩選列：固定顯示 5 大文章屬性，點選屬性後才展開對應主題分類
+        const allAttrCount = new Map();
+        getAttrsList().forEach((a) => allAttrCount.set(a, 0));
+        allPub.forEach((p) => {
+          const a = p.attribute || DEFAULT_ATTRIBUTES[0];
+          allAttrCount.set(a, (allAttrCount.get(a) || 0) + 1);
+        });
+
+        $('attribute-tabs').innerHTML =
+          ['全部', ...Array.from(allAttrCount.keys())].map((a) => {
+            const c = a === '全部' ? allPub.length : allAttrCount.get(a);
+            const countText = c > 0 ? ` (${c})` : '';
+            return `<button type="button" class="cat-tab ${state.attribute === a ? 'active' : ''}" data-attr="${escapeHtml(a)}">${escapeHtml(a)}${countText}</button>`;
+          }).join('');
+
         const catCount = new Map();
-        const tagCount = new Map();
         if (state.attribute !== '全部') {
           const presetCats = (state.site.categoryMap && state.site.categoryMap[state.attribute]) || DEFAULT_CATEGORY_MAP[state.attribute] || [];
           presetCats.forEach((c) => catCount.set(c, 0));
+          allPub.forEach((p) => {
+            if (p.attribute === state.attribute) {
+              catCount.set(p.category, (catCount.get(p.category) || 0) + 1);
+            }
+          });
+          if (state.category !== '全部' && !catCount.has(state.category)) state.category = '全部';
+          const catTotal = Array.from(catCount.values()).reduce((x, y) => x + y, 0);
+          $('category-tabs').style.display = 'flex';
+          $('category-tabs').innerHTML = `<span class="filter-label">${escapeHtml(state.attribute)}分類：</span>` +
+            ['全部', ...Array.from(catCount.keys())].map((c) => {
+              const n = c === '全部' ? catTotal : catCount.get(c);
+              const nTxt = n > 0 ? ` (${n})` : '';
+              return `<button type="button" class="cat-tab ${state.category === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}${nTxt}</button>`;
+            }).join('');
+        } else {
+          state.category = '全部';
+          $('category-tabs').style.display = 'none';
         }
-        periodPosts.forEach((p) => {
-          if (state.attribute === '全部' || p.attribute === state.attribute) {
-            catCount.set(p.category, (catCount.get(p.category) || 0) + 1);
-            (p.tags || []).forEach((t) => tagCount.set(t, (tagCount.get(t) || 0) + 1));
-          }
-        });
 
-        $('attribute-tabs').innerHTML = '<span class="filter-label">文章屬性：</span>' +
-          ['全部', ...Array.from(attrMap.keys())].map((a) => {
-            const c = a === '全部' ? periodPosts.length : attrMap.get(a).count;
-            return `<button type="button" class="cat-tab ${state.attribute === a ? 'active' : ''}" data-attr="${escapeHtml(a)}">${escapeHtml(a)} (${c})</button>`;
-          }).join('');
-
-        if (state.category !== '全部' && !catCount.has(state.category)) state.category = '全部';
-        const catTotal = Array.from(catCount.values()).reduce((x, y) => x + y, 0);
-        const catLabelPrefix = state.attribute === '全部' ? '主題分類：' : `主題分類（${escapeHtml(state.attribute)}）：`;
-        $('category-tabs').innerHTML = `<span class="filter-label">${catLabelPrefix}</span>` +
-          ['全部', ...Array.from(catCount.keys())].map((c) => {
-            const n = c === '全部' ? catTotal : catCount.get(c);
-            return `<button type="button" class="cat-tab ${state.category === c ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)} (${n})</button>`;
-          }).join('');
-
-        const tags = Array.from(tagCount.entries()).sort((a, b) => b[1] - a[1]);
-        $('tag-cloud').style.display = tags.length ? 'flex' : 'none';
-        $('tag-cloud').innerHTML = '<span class="filter-label">熱門標籤：</span>' +
-          (state.tag ? `<button type="button" class="tag-pill active" data-tag="">× 清除：#${escapeHtml(state.tag)}</button>` : '') +
-          tags.map(([t, n]) => `<button type="button" class="tag-pill ${state.tag === t ? 'active' : ''}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)} (${n})</button>`).join('');
+        // 若從文章頁點擊了某個標籤，顯示精簡的標籤篩選提示列
+        if (state.tag) {
+          $('tag-cloud').style.display = 'flex';
+          $('tag-cloud').innerHTML = `<span class="filter-label">篩選標籤：</span><button type="button" class="tag-pill active" data-tag="">× #${escapeHtml(state.tag)}</button>`;
+        } else {
+          $('tag-cloud').style.display = 'none';
+        }
 
         // 精選與卡片網格
         const isDefault = state.year === '全部' && state.month === '全部' && state.attribute === '全部' && state.category === '全部' && !state.tag && !state.search.trim();
@@ -3276,10 +3267,12 @@
           resetFilters();
           setActiveView('blog');
         });
-        $('nav-blog').addEventListener('click', () => setActiveView('blog'));
-        $('nav-analytics').addEventListener('click', () => setActiveView('blog', 'analytics-section'));
         $('nav-studio').addEventListener('click', () => requestStudioAccess());
         $('footer-home-link').addEventListener('click', (e) => { e.preventDefault(); setActiveView('blog'); });
+        $('btn-open-analytics').addEventListener('click', () => {
+          renderBlogDashboardAndList();
+          $('modal-analytics').classList.add('open');
+        });
 
         $('btn-lock-studio').addEventListener('click', () => {
           state.adminUnlocked = false;
