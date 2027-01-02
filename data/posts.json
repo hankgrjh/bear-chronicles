@@ -44,7 +44,8 @@
         "觀點隨筆",
         "思辨筆記"
       ]
-    }
+    },
+    "commentsApiUrl": "https://script.google.com/macros/s/AKfycbxSfWLzBUwEcpwu4_s9hl_jvH6c0GTiWQ3Xl4icg4U2ip6fZXlihKjBzrjh9NwsEJWKBQ/exec"
   },
   "posts": [
     {
