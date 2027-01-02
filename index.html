@@ -1260,6 +1260,245 @@
     .article-nav-label { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem; }
     .article-nav-title { font-family: var(--font-serif); font-weight: 700; font-size: 0.95rem; }
 
+    /* ============================================================
+       文章底部讀者留言與互動交流區
+       ============================================================ */
+    .comments-section {
+      margin-top: 1.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem clamp(1.2rem, 3.6vw, 2.5rem);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .comments-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .comments-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .comment-form {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .comment-reply-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.45rem 0.78rem;
+      margin-bottom: 0.85rem;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .comment-reply-banner.active { display: flex; }
+
+    .comment-form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .comment-author-wrap {
+      flex: 1;
+      min-width: 190px;
+      max-width: 280px;
+    }
+
+    .comment-author-toggle {
+      display: none;
+      align-items: center;
+      gap: 0.42rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .comment-form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .comment-char-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .comment-hp {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .comment-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .comment-item {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .comment-item.is-author {
+      background: color-mix(in srgb, var(--accent-soft) 55%, var(--bg));
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+    }
+
+    .comment-replies {
+      margin-left: clamp(1rem, 3vw, 2.2rem);
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .comment-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .comment-user {
+      display: flex;
+      align-items: center;
+      gap: 0.62rem;
+    }
+
+    .comment-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .comment-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .comment-author-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .comment-badge-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.14rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .comment-time {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .comment-body {
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .comment-action-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.48rem;
+      border-radius: 6px;
+      transition: all var(--ease);
+    }
+
+    .comment-action-btn:hover {
+      background: var(--surface-hover);
+      color: var(--primary);
+    }
+
+    .comment-action-btn.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .comments-empty {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
     .article-aside { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 1rem; }
 
     .aside-card {
@@ -1711,6 +1950,39 @@
       <div class="article-layout">
         <div>
           <article class="article-sheet" id="article-sheet"></article>
+
+          <!-- 讀者留言與互動交流區 -->
+          <section class="comments-section" id="comments-section" aria-label="讀者留言與交流">
+            <div class="comments-header">
+              <h2>💬 讀者留言與交流</h2>
+              <span class="badge badge-cat" id="comments-count-badge">0 則留言</span>
+            </div>
+
+            <form class="comment-form" id="comment-form" novalidate>
+              <div class="comment-reply-banner" id="comment-reply-banner">
+                <span id="comment-reply-text">正在回覆讀者留言</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-reply" style="padding:0.15rem 0.5rem;">× 取消回覆</button>
+              </div>
+              <div class="comment-form-row">
+                <div class="comment-author-wrap">
+                  <input type="text" id="comment-author-input" class="form-control" maxlength="30" placeholder="您的稱呼或暱稱（必填）" autocomplete="nickname">
+                </div>
+                <label class="comment-author-toggle" id="comment-as-author-wrap">
+                  <input type="checkbox" id="comment-as-author-check" checked>
+                  <span>🐻 以「主筆・熊大」認證身分回覆</span>
+                </label>
+              </div>
+              <input type="text" id="comment-hp" class="comment-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <textarea id="comment-content-input" class="form-control" rows="3" maxlength="800" placeholder="看完這篇文章有什麼想法、共鳴或提問嗎？歡迎寫下留言與熊大交流…"></textarea>
+              <div class="comment-form-footer">
+                <span class="comment-char-hint" id="comment-char-hint">免登入即可留言 · 0 / 800 字</span>
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-comment">✉️ 送出留言</button>
+              </div>
+            </form>
+
+            <div class="comments-list" id="comments-list"></div>
+          </section>
+
           <nav class="article-nav" id="article-nav" aria-label="上下篇導覽"></nav>
         </div>
         <aside class="article-aside">
@@ -1991,6 +2263,16 @@
       <div class="form-group">
         <label for="cfg-site-footer">頁尾文字</label>
         <input type="text" id="cfg-site-footer" class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="cfg-comments-url">讀者留言後台網址（Google Apps Script /exec）</label>
+        <input type="url" id="cfg-comments-url" class="form-control" placeholder="https://script.google.com/macros/s/…/exec">
+        <p class="form-hint">部署「留言後台_GAS.gs」後貼上網址並同步 GitHub，所有讀者即可免登入即時留言與收 Email 通知。</p>
+      </div>
+      <div class="form-group">
+        <label for="cfg-comments-admin-key">留言主筆管理金鑰（僅存於本機瀏覽器，絕不公開）</label>
+        <input type="password" id="cfg-comments-admin-key" class="form-control" placeholder="與 GAS 內 CONFIG.ADMIN_KEY 一致（預設 bear2027）">
+        <p class="form-hint">設定後，你在文章底部回覆會自動顯示「🐻 主筆・熊大」認證徽章，並可直接隱藏不當留言。</p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn" data-close-modal="modal-site">取消</button>
@@ -2299,7 +2581,10 @@
         LOCAL_DATA: 'xiong_blog_local_data_v5',
         AUTOSAVE_PREFIX: 'xiong_blog_autosave_v3_',
         VIEW_DELTAS: 'xiong_blog_view_deltas_live_v1',
-        GITHUB_CFG: 'moguang_blog_github_cfg_v1'
+        GITHUB_CFG: 'moguang_blog_github_cfg_v1',
+        READER_NICKNAME: 'xiong_blog_reader_nickname',
+        COMMENT_ADMIN_KEY: 'xiong_blog_comment_admin_key',
+        LOCAL_COMMENTS_PREFIX: 'xiong_blog_local_comments_'
       };
 
       /* 工具函式 */
@@ -2457,6 +2742,9 @@
         search: '',
         sortBy: 'latest', // latest | popular
         currentPost: null,
+        replyToCommentId: '',
+        replyToAuthor: '',
+        currentComments: [],
         fontSize: 1.0625,
         // 後台狀態
         editId: null,
@@ -2647,6 +2935,10 @@
         const show = Boolean(state.adminUnlocked);
         $('nav-studio').style.display = show ? 'inline-flex' : 'none';
         $('edit-this-post').style.display = show ? 'inline-flex' : 'none';
+        $('comment-as-author-wrap').style.display = show ? 'inline-flex' : 'none';
+        if (show && !$('comment-author-input').value.trim()) {
+          $('comment-author-input').value = state.site.author || '熊大';
+        }
       }
 
       function requestStudioAccess() {
@@ -3088,7 +3380,244 @@
 
         renderSiteHeader();
         setActiveView('article');
+        resetCommentReplyState();
+        loadArticleComments(post);
         window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      /* ============================================================
+         文章底部讀者留言模組（串接 GAS 雲端試算表 ＋ 本機備援預覽）
+         ============================================================ */
+      function getCommentsApiUrl() {
+        return String((state.site && state.site.commentsApiUrl) || '').trim();
+      }
+
+      function getCommentAdminKey() {
+        return String(safeStorageGet(STORAGE_KEYS.COMMENT_ADMIN_KEY) || '').trim();
+      }
+
+      function resetCommentReplyState() {
+        state.replyToCommentId = '';
+        state.replyToAuthor = '';
+        $('comment-reply-banner').classList.remove('active');
+        const savedNick = safeStorageGet(STORAGE_KEYS.READER_NICKNAME) || '';
+        if (state.adminUnlocked && $('comment-as-author-check').checked) {
+          $('comment-author-input').value = state.site.author || '熊大';
+        } else if (!$('comment-author-input').value.trim() && savedNick) {
+          $('comment-author-input').value = savedNick;
+        }
+        updateAdminVisibility();
+      }
+
+      function avatarColorForName(name) {
+        let hash = 0;
+        const s = String(name || '讀');
+        for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash) + s.charCodeAt(i);
+        return ATTR_COLORS[Math.abs(hash) % ATTR_COLORS.length];
+      }
+
+      function renderCommentsList() {
+        const list = Array.isArray(state.currentComments) ? state.currentComments : [];
+        const hasGas = Boolean(getCommentsApiUrl());
+        $('comments-count-badge').textContent = `${list.length} 則留言`;
+
+        if (!list.length) {
+          $('comments-list').innerHTML = `
+            <div class="comments-empty">
+              ${(hasGas || !state.adminUnlocked)
+                ? '目前還沒有留言，歡迎成為第一位分享心得的讀者！'
+                : '目前還沒有留言。（站長提醒：請至後台「⚙️ 網站設定」貼上 GAS 留言後台網址並同步 GitHub，即啟用跨裝置即時留言與 Email 通知）'}
+            </div>`;
+          return;
+        }
+
+        const topLevel = [];
+        const repliesMap = new Map();
+        const idSet = new Set(list.map((c) => c.id));
+
+        list.forEach((c) => {
+          if (c.parentId && idSet.has(c.parentId)) {
+            if (!repliesMap.has(c.parentId)) repliesMap.set(c.parentId, []);
+            repliesMap.get(c.parentId).push(c);
+          } else {
+            topLevel.push(c);
+          }
+        });
+
+        const brandImgEl = document.querySelector('#brand-mark img');
+        const authorAvatarSrc = brandImgEl ? brandImgEl.getAttribute('src') : '';
+
+        function renderCard(c, isReply) {
+          const initial = escapeHtml((c.author || '讀').trim().slice(0, 1));
+          const avatarHtml = c.isAuthor && authorAvatarSrc
+            ? `<div class="comment-avatar"><img src="${escapeHtml(authorAvatarSrc)}" alt="熊大"></div>`
+            : `<div class="comment-avatar" style="background:${avatarColorForName(c.author)}">${initial}</div>`;
+          const authorBadge = c.isAuthor ? '<span class="comment-badge-author">🐻 主筆・熊大</span>' : '';
+          const delBtn = state.adminUnlocked
+            ? `<button type="button" class="comment-action-btn danger" data-delete-comment="${escapeHtml(c.id)}">🗑️ 隱藏</button>`
+            : '';
+          const replyTargetId = isReply && c.parentId ? c.parentId : c.id;
+          return `
+            <div class="comment-item ${c.isAuthor ? 'is-author' : ''}">
+              <div class="comment-item-head">
+                <div class="comment-user">
+                  ${avatarHtml}
+                  <div>
+                    <div style="display:flex;align-items:center;gap:0.42rem;flex-wrap:wrap;">
+                      <span class="comment-author-name">${escapeHtml(c.author || '匿名讀者')}</span>
+                      ${authorBadge}
+                    </div>
+                    <div class="comment-time">${escapeHtml(c.createdAt || '')}</div>
+                  </div>
+                </div>
+              </div>
+              <p class="comment-body">${escapeHtml(c.content || '')}</p>
+              <div class="comment-actions">
+                <button type="button" class="comment-action-btn" data-reply-comment="${escapeHtml(replyTargetId)}" data-reply-author="${escapeHtml(c.author || '讀者')}">↩️ 回覆</button>
+                ${delBtn}
+              </div>
+            </div>`;
+        }
+
+        $('comments-list').innerHTML = topLevel.map((c) => {
+          const reps = repliesMap.get(c.id) || [];
+          const repsHtml = reps.length
+            ? `<div class="comment-replies">${reps.map((r) => renderCard(r, true)).join('')}</div>`
+            : '';
+          return `<div class="comment-thread">${renderCard(c, false)}${repsHtml}</div>`;
+        }).join('');
+      }
+
+      async function loadArticleComments(post) {
+        if (!post || !post.id) return;
+        const apiUrl = getCommentsApiUrl();
+        if (!apiUrl) {
+          try {
+            state.currentComments = JSON.parse(safeStorageGet(STORAGE_KEYS.LOCAL_COMMENTS_PREFIX + post.id) || '[]');
+          } catch (_) { state.currentComments = []; }
+          renderCommentsList();
+          return;
+        }
+
+        $('comments-list').innerHTML = '<div class="comments-empty">載入留言中…</div>';
+        try {
+          const sep = apiUrl.includes('?') ? '&' : '?';
+          const res = await fetch(`${apiUrl}${sep}action=list&postId=${encodeURIComponent(post.id)}&t=${Date.now()}`, { cache: 'no-store' });
+          const j = await res.json();
+          if (j && j.ok && Array.isArray(j.comments)) {
+            state.currentComments = j.comments;
+          } else {
+            state.currentComments = [];
+          }
+        } catch (_) {
+          state.currentComments = [];
+        }
+        renderCommentsList();
+      }
+
+      async function submitArticleComment(e) {
+        e.preventDefault();
+        if (!state.currentPost) return;
+        const hp = $('comment-hp').value.trim();
+        if (hp) return;
+
+        const useAuthorIdentity = Boolean(state.adminUnlocked && $('comment-as-author-check').checked);
+        const author = $('comment-author-input').value.trim() || (useAuthorIdentity ? (state.site.author || '熊大') : '');
+        const content = $('comment-content-input').value.trim();
+
+        if (!author) return showToast('請先填寫您的稱呼或暱稱', 'error');
+        if (!content) return showToast('請輸入想說的留言內容', 'error');
+
+        if (!useAuthorIdentity) safeStorageSet(STORAGE_KEYS.READER_NICKNAME, author);
+
+        const apiUrl = getCommentsApiUrl();
+        const btn = $('btn-submit-comment');
+        btn.disabled = true;
+        btn.textContent = '送出中…';
+
+        try {
+          if (!apiUrl) {
+            const nowStr = new Date().toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).replace(/\//g, '-');
+            const localComment = {
+              id: 'local-' + Date.now(),
+              createdAt: nowStr,
+              postId: state.currentPost.id,
+              author,
+              content,
+              parentId: state.replyToCommentId || '',
+              isAuthor: useAuthorIdentity
+            };
+            state.currentComments.push(localComment);
+            safeStorageSet(STORAGE_KEYS.LOCAL_COMMENTS_PREFIX + state.currentPost.id, JSON.stringify(state.currentComments));
+            $('comment-content-input').value = '';
+            $('comment-char-hint').textContent = '免登入即可留言 · 0 / 800 字';
+            resetCommentReplyState();
+            renderCommentsList();
+            showToast('留言已新增（本機預覽模式；串接 GAS 後即公開同步）', 'success');
+            return;
+          }
+
+          const payload = {
+            action: 'add',
+            postId: state.currentPost.id,
+            postTitle: state.currentPost.title,
+            author,
+            content,
+            parentId: state.replyToCommentId || '',
+            adminKey: useAuthorIdentity ? getCommentAdminKey() : '',
+            hp: ''
+          };
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const j = await res.json();
+          if (!j || !j.ok) throw new Error((j && j.error) || '送出留言失敗');
+
+          if (j.comment) state.currentComments.push(j.comment);
+          $('comment-content-input').value = '';
+          $('comment-char-hint').textContent = '免登入即可留言 · 0 / 800 字';
+          resetCommentReplyState();
+          renderCommentsList();
+          showToast('感謝留言，已立即公開顯示！', 'success');
+        } catch (err) {
+          showToast(err.message || '送出失敗，請稍後再試', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✉️ 送出留言';
+        }
+      }
+
+      async function deleteArticleComment(commentId) {
+        if (!commentId || !window.confirm('確定要隱藏這則留言嗎？')) return;
+        const apiUrl = getCommentsApiUrl();
+        if (!apiUrl) {
+          state.currentComments = state.currentComments.filter((c) => c.id !== commentId);
+          if (state.currentPost) {
+            safeStorageSet(STORAGE_KEYS.LOCAL_COMMENTS_PREFIX + state.currentPost.id, JSON.stringify(state.currentComments));
+          }
+          renderCommentsList();
+          showToast('已隱藏該則留言', 'info');
+          return;
+        }
+        const adminKey = getCommentAdminKey() || window.prompt('請輸入留言管理金鑰（與 GAS 內 CONFIG.ADMIN_KEY 一致）：', '') || '';
+        if (!adminKey) return;
+        safeStorageSet(STORAGE_KEYS.COMMENT_ADMIN_KEY, adminKey.trim());
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'delete', commentId, adminKey: adminKey.trim() })
+          });
+          const j = await res.json();
+          if (!j || !j.ok) throw new Error((j && j.error) || '刪除失敗');
+          state.currentComments = state.currentComments.filter((c) => c.id !== commentId);
+          renderCommentsList();
+          showToast('已將該則留言隱藏！', 'success');
+        } catch (err) {
+          showToast(err.message || '隱藏失敗', 'error');
+        }
       }
 
       /* 寫作後台功能 */
@@ -3712,6 +4241,33 @@
           r.readAsText(f, 'utf-8');
         });
 
+        $('comment-form').addEventListener('submit', submitArticleComment);
+        $('comment-content-input').addEventListener('input', () => {
+          $('comment-char-hint').textContent = `免登入即可留言 · ${$('comment-content-input').value.length} / 800 字`;
+        });
+        $('btn-cancel-reply').addEventListener('click', resetCommentReplyState);
+        $('comment-as-author-check').addEventListener('change', () => {
+          if ($('comment-as-author-check').checked) {
+            $('comment-author-input').value = state.site.author || '熊大';
+          }
+        });
+        $('comments-list').addEventListener('click', (e) => {
+          const replyBtn = e.target.closest('[data-reply-comment]');
+          if (replyBtn) {
+            state.replyToCommentId = replyBtn.dataset.replyComment;
+            state.replyToAuthor = replyBtn.dataset.replyAuthor;
+            $('comment-reply-text').textContent = `↩️ 正在回覆 @${state.replyToAuthor}`;
+            $('comment-reply-banner').classList.add('active');
+            $('comment-content-input').focus();
+            $('comment-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          const delBtn = e.target.closest('[data-delete-comment]');
+          if (delBtn) {
+            deleteArticleComment(delBtn.dataset.deleteComment);
+          }
+        });
+
         $('btn-site-settings').addEventListener('click', () => {
           $('cfg-site-title').value = state.site.title || '';
           $('cfg-site-subtitle').value = state.site.subtitle || '';
@@ -3719,6 +4275,8 @@
           $('cfg-site-bio').value = state.site.authorBio || '';
           $('cfg-site-attrs').value = getAttrsList().join(', ');
           $('cfg-site-footer').value = state.site.footerText || '';
+          $('cfg-comments-url').value = state.site.commentsApiUrl || '';
+          $('cfg-comments-admin-key').value = getCommentAdminKey();
           $('modal-site').classList.add('open');
         });
         $('btn-save-site-settings').addEventListener('click', async () => {
@@ -3729,13 +4287,15 @@
             author: $('cfg-site-author').value.trim() || '熊大',
             authorBio: $('cfg-site-bio').value.trim(),
             attributes: parsedAttrs.length ? Array.from(new Set(parsedAttrs)) : DEFAULT_ATTRIBUTES.slice(),
-            footerText: $('cfg-site-footer').value.trim()
+            footerText: $('cfg-site-footer').value.trim(),
+            commentsApiUrl: $('cfg-comments-url').value.trim()
           });
+          safeStorageSet(STORAGE_KEYS.COMMENT_ADMIN_KEY, $('cfg-comments-admin-key').value.trim());
           await persistAllData();
           renderSiteHeader();
           renderStudioHelpers($('post-attribute').value);
           $('modal-site').classList.remove('open');
-          showToast('網站設定已儲存！', 'success');
+          showToast('網站設定已儲存！（別忘了點「🚀 同步 GitHub」讓公開網站生效）', 'success');
         });
 
         $('btn-github-modal').addEventListener('click', () => {
